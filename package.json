@@ -1,0 +1,21 @@
+{
+  "name": "gadgetgrid",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "install-all": "npm install && npm --prefix Backend install && npm --prefix frotend install",
+    "dev:server": "npm --prefix Backend run dev",
+    "dev:client": "npm --prefix frotend start",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "build": "npm --prefix frotend run build",
+    "seed": "npm --prefix Backend run seed",
+    "start": "node Backend/index.js"
+    
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
