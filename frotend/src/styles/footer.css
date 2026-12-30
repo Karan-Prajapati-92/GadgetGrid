@@ -1,0 +1,61 @@
+/* keeps page content from hiding behind the fixed footer */
+body {
+  padding-bottom: 130px;
+}
+
+.footer {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px clamp(16px, 5vw, 64px);
+  background: #fff3e8;                 /* light peach */
+  border-top: 1px solid #f6e3d3;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: center;
+}
+
+.footer-bottom {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #f3d5bf;
+  color: #6b544a;                      /* warm cocoa */
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links a {
+  display: block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: #6b544a;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.footer-links a:hover {
+  background: #ffdcc7;                 /* peach */
+  color: #8f3a18;                      /* deep coral */
+}
+
+.footer-links a:focus-visible {
+  outline: 2px solid #c2562f;
+  outline-offset: 2px;
+}

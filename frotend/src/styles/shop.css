@@ -1,0 +1,31 @@
+.shop-page {
+  width: min(1200px, 100% - 32px);
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 40px 0 56px;
+}
+
+.shop-heading {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.shop-heading h1 {
+  margin: 0 0 10px;
+  color: #3d2b24;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.shop-heading p {
+  margin: 0;
+  color: #6b544a;
+}
+
+.shop-message {
+  padding: 32px 16px;
+  border: 1px dashed #f3d5bf;
+  border-radius: 16px;
+  background: #fffaf5;
+  color: #6b544a;
+  text-align: center;
+}

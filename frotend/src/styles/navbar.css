@@ -1,0 +1,102 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px clamp(16px, 5vw, 64px);
+  background: #fffaf3;                 /* cream */
+  border-bottom: 1px solid #f6e3d3;    /* soft peach */
+  box-shadow: 0 4px 16px rgba(214, 140, 100, 0.12);
+}
+
+.navbar-brand a {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-brand img {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar-links a {
+  display: block;
+  padding: 8px 18px;
+  border-radius: 999px;
+  color: #6b544a;                      /* warm cocoa, readable on cream */
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.navbar-links a:hover {
+  background: #ffe8d9;                 /* peach */
+  color: #a8461f;                      /* deep coral */
+  transform: translateY(-1px);
+}
+
+.navbar-links a.active {
+  background: #ffdcc7;
+  color: #8f3a18;
+}
+
+.navbar-links a:focus-visible {
+  outline: 2px solid #c2562f;
+  outline-offset: 2px;
+}
+
+.navbar-links .btno-logout {
+  display: block;
+  padding: 8px 18px;
+  background: #b04a25;
+  border: 1px solid #b04a25;
+  border-radius: 999px;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.navbar-links .btno-logout:hover {
+  background: #8f3a18;
+  border-color: #8f3a18;
+  box-shadow: 0 4px 10px rgba(143, 58, 24, 0.2);
+  transform: translateY(-1px);
+}
+
+.navbar-links .btno-logout:focus-visible {
+  outline: 2px solid #c2562f;
+  outline-offset: 3px;
+}
+
+.navbar-links .btno-logout:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    justify-content: center;
+  }
+
+  .navbar-links a {
+    padding: 8px 14px;
+  }
+
+  .navbar-links .btno-logout {
+    padding: 8px 14px;
+  }
+}
