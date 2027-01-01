@@ -1,4 +1,3 @@
-
 const express = require('express');
 const app = express();
 const cors = require('cors');
@@ -9,7 +8,22 @@ const connectDB = require('./config/db');
 dotenv.config();
 connectDB();
 
-app.use(cors());
+const allowedOrigins = [
+  'http://localhost:3000',
+  'https://gadgetgrid-2.onrender.com',
+  process.env.FRONTEND_URL
+].filter(Boolean);
+
+app.use(cors({
+  origin: (origin, callback) => {
+    // Allow server-to-server requests and tools that do not send an Origin header.
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  }
+}));
 app.use(express.json());
 
 
@@ -18,11 +32,11 @@ app.get('/', (req, res) => {
 });
 
 // Routes
-app.use('https://gadgetgrid-1.onrender.com/api/auth', require('./routes/authRoutes.js'));
-app.use('https://gadgetgrid-1.onrender.com/api/products', require('./routes/productRoutes.js'));
-app.use('https://gadgetgrid-1.onrender.com/api/orders', require('./routes/orderRoutes.js'));
-app.use('https://gadgetgrid-1.onrender.com/api/payment', require('./routes/paymentRoutes.js'));
-app.use('https://gadgetgrid-1.onrender.com/api/analytics', require('./routes/analyticsRoutes.js'));
+app.use('/api/auth', require('./routes/authRoutes.js'));
+app.use('/api/products', require('./routes/productRoutes.js'));
+app.use('/api/orders', require('./routes/orderRoutes.js'));
+app.use('/api/payment', require('./routes/paymentRoutes.js'));
+app.use('/api/analytics', require('./routes/analyticsRoutes.js'));
 
 
 if (process.env.NODE_ENV === 'production') {
