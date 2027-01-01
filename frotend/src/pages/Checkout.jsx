@@ -27,7 +27,7 @@ const Checkout = () => {
     setIsSubmitting(true);
 
     try {
-      const saveOrderRes = await fetch('/api/orders', {
+      const saveOrderRes = await fetch('https://gadgetgrid-1.onrender.com/api/orders', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

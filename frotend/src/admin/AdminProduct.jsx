@@ -9,7 +9,7 @@ const AdminProduct = () => {
 
   const loadProducts = useCallback(async () => {
     try {
-      const response = await fetch('/api/products');
+      const response = await fetch('https://gadgetgrid-1.onrender.com/api/products');
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || 'Could not load products.');
       setProducts(Array.isArray(data) ? data : []);
@@ -27,7 +27,7 @@ const AdminProduct = () => {
     if (!window.confirm('Are you sure you want to delete this product?')) return;
 
     try {
-      const response = await fetch(`/api/products/${productId}`, {
+      const response = await fetch(`https://gadgetgrid-1.onrender.com/api/products/${productId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${user?.token || ''}` }
       });

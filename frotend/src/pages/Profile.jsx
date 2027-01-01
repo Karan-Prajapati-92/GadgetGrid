@@ -39,7 +39,7 @@ const Profile = () => {
 			setError('');
 
 			try {
-				const response = await fetch('/api/orders/myorders', {
+				const response = await fetch('https://gadgetgrid-1.onrender.com/api/orders/myorders', {
 					headers: { Authorization: `Bearer ${user.token}` },
 					signal: controller.signal,
 				});

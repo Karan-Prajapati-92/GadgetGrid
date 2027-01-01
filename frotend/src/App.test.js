@@ -35,7 +35,7 @@ describe('authentication pages', () => {
 
     await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/'));
     expect(JSON.parse(localStorage.getItem('userInfo'))).toEqual(user);
-    expect(global.fetch).toHaveBeenCalledWith('/api/auth/login', expect.objectContaining({ method: 'POST' }));
+    expect(global.fetch).toHaveBeenCalledWith('https://gadgetgrid-1.onrender.com/api/auth/login', expect.objectContaining({ method: 'POST' }));
   });
 
   test('registers, saves the new user, and navigates home', async () => {
@@ -50,7 +50,7 @@ describe('authentication pages', () => {
 
     await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/'));
     expect(JSON.parse(localStorage.getItem('userInfo'))).toEqual(user);
-    expect(global.fetch).toHaveBeenCalledWith('/api/auth/register', expect.objectContaining({ method: 'POST' }));
+    expect(global.fetch).toHaveBeenCalledWith('https://gadgetgrid-1.onrender.com/api/auth/register', expect.objectContaining({ method: 'POST' }));
   });
 
   test('shows the backend message when registration fails', async () => {

@@ -16,7 +16,7 @@ const ProductDetail = () => {
 
         const fetchProductDetails = async () => {
             try {
-                const res = await fetch(`/api/products/${id}`);
+                const res = await fetch(`https://gadgetgrid-1.onrender.com/api/products/${id}`);
 
                 if (!res.ok) {
                     throw new Error('Product not found');

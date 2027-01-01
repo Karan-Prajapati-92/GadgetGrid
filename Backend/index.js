@@ -18,11 +18,11 @@ app.get('/', (req, res) => {
 });
 
 // Routes
-app.use('/api/auth', require('./routes/authRoutes.js'));
-app.use('/api/products', require('./routes/productRoutes.js'));
-app.use('/api/orders', require('./routes/orderRoutes.js'));
-app.use('/api/payment', require('./routes/paymentRoutes.js'));
-app.use('/api/analytics', require('./routes/analyticsRoutes.js'));
+app.use('https://gadgetgrid-1.onrender.com/api/auth', require('./routes/authRoutes.js'));
+app.use('https://gadgetgrid-1.onrender.com/api/products', require('./routes/productRoutes.js'));
+app.use('https://gadgetgrid-1.onrender.com/api/orders', require('./routes/orderRoutes.js'));
+app.use('https://gadgetgrid-1.onrender.com/api/payment', require('./routes/paymentRoutes.js'));
+app.use('https://gadgetgrid-1.onrender.com/api/analytics', require('./routes/analyticsRoutes.js'));
 
 
 if (process.env.NODE_ENV === 'production') {

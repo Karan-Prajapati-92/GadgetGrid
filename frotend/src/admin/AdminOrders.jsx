@@ -11,7 +11,7 @@ const AdminOrders = () => {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch('/api/orders', {
+      const res = await fetch('https://gadgetgrid-1.onrender.com/api/orders', {
         headers: { Authorization: `Bearer ${user?.token || ''}` }
       });
       const data = await res.json().catch(() => ({}));
@@ -29,7 +29,7 @@ const AdminOrders = () => {
   }, [fetchOrders]);
 
   const updateStatus = async (id, status) => {
-    const res = await fetch(`/api/orders/${id}/status`, {
+    const res = await fetch(`https://gadgetgrid-1.onrender.com/api/orders/${id}/status`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${user.token}` },
       body: JSON.stringify({ status })

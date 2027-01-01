@@ -11,7 +11,7 @@ const Shop = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await fetch('/api/products')
+        const response = await fetch('https://gadgetgrid-1.onrender.com/api/products')
         if (!response.ok) throw new Error(`HTTP ${response.status}`)
         const data = await response.json()
         setProducts(data)
