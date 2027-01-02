@@ -19,6 +19,7 @@ const normalizeOrigin = (value) => {
 const allowedOrigins = new Set([
   'http://localhost:3000',
   'https://gadgetgrid-2.onrender.com',
+  'https://gadgetgrid-1.onrender.com',
   normalizeOrigin(process.env.FRONTEND_URL)
 ].filter(Boolean));
 
