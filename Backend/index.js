@@ -8,19 +8,28 @@ const connectDB = require('./config/db');
 dotenv.config();
 connectDB();
 
-const allowedOrigins = [
+const normalizeOrigin = (value) => {
+  try {
+    return new URL(value.trim()).origin;
+  } catch {
+    return null;
+  }
+};
+
+const allowedOrigins = new Set([
   'http://localhost:3000',
   'https://gadgetgrid-2.onrender.com',
-  process.env.FRONTEND_URL
-].filter(Boolean);
+  normalizeOrigin(process.env.FRONTEND_URL)
+].filter(Boolean));
 
 app.use(cors({
   origin: (origin, callback) => {
     // Allow server-to-server requests and tools that do not send an Origin header.
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (!origin || allowedOrigins.has(normalizeOrigin(origin))) {
       callback(null, true);
     } else {
-      callback(new Error('Not allowed by CORS'));
+      console.warn(`Blocked CORS origin: ${origin}`);
+      callback(null, false);
     }
   }
 }));
