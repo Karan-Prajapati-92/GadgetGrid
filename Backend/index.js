@@ -47,6 +47,7 @@ app.use('/api/products', require('./routes/productRoutes.js'));
 app.use('/api/orders', require('./routes/orderRoutes.js'));
 app.use('/api/payment', require('./routes/paymentRoutes.js'));
 app.use('/api/analytics', require('./routes/analyticsRoutes.js'));
+app.use('/api/dashboard/summary', require('./routes/analyticsRoutes.js'));
 
 
 if (process.env.NODE_ENV === 'production') {
